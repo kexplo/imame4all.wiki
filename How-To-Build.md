@@ -74,3 +74,10 @@ Run make command
 $ cd src/emu/cpu/m68000
 $ make
 ```
+
+## build tmsmake
+
+```bash
+$ cd src/emu/cpu/tms57002
+$ gcc tmsmake.c -o tmsmake -I ../../../osd
+```
