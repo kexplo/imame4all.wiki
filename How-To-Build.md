@@ -81,11 +81,3 @@ $ make
 $ cd src/emu/cpu/tms57002
 $ gcc tmsmake.c -o tmsmake -I ../../../osd
 ```
-
-## build png2bdc
-
-```bash
-$ cd src/build/
-# `gcc` is clang link
-$ gcc png2bdc.c -o png2bdc -I ../lib/util -I ../osd/ -std=c99 -E
-```
