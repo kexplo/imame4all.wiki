@@ -23,3 +23,54 @@ cp file2str ../../obj/droid-ios/mame64/build/
 ```
 
 [issue link](https://github.com/kexplo/imame4all/issues/242)
+
+## build m68kmake
+
+save to src/emu/cpu/m68000/makefile
+
+```makefile
+# extension for executables
+EXE :=
+
+ifeq ($(OS),Windows_NT)
+EXE := .exe
+endif
+ifeq ($(OS),os2)
+EXE := .exe
+endif
+
+ifndef verbose
+  SILENT = @
+endif
+CC  = gcc
+CXX = g++
+
+.PHONY: all clean
+
+all : m68kmake$(EXE) m68kops.c
+
+clean:
+	@echo Cleaning...
+	-@rm -f m68kmake$(EXE)
+	-@rm -f m68kmake.o
+	-@rm -f m68kops.*
+	
+m68kmake.o: m68kmake.c
+	$(SILENT) $(CC) -x c++ -std=c++11 -o "$@" -c "$<"
+
+m68kmake$(EXE) : m68kmake.o
+	@echo Linking $@...
+	$(SILENT) $(CXX) -lstdc++ $^ -o $@
+
+m68kops.c: m68kmake$(EXE) 	m68k_in.c
+	@echo Generating M68K source files...
+	$(SILENT) ./m68kmake$(EXE) . m68k_in.c
+
+```
+
+Run make command
+
+```bash
+$ cd src/emu/cpu/m68000
+$ make
+```
